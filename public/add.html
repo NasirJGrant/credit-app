@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Add a purchase or payment to track how spending affects your credit score." />
+  <title>Add Data — Credit App</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='68' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E" />
+</head>
+<body data-page="add">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="brand">Credit<span> App</span></div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="add.html">Add Data</a></li>
+        <li><a href="analytics.html">Analytics</a></li>
+        <li><a href="insights.html">Insights</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Add a Transaction</h1>
+    <p class="page-sub">Record a purchase or payment so we can update your credit health.</p>
+
+    <section class="grid grid-2">
+      <div class="card">
+        <h2>New Transaction</h2>
+        <form id="txForm" novalidate>
+          <div class="field">
+            <label for="amount">Amount ($)</label>
+            <input type="number" id="amount" name="amount" min="0.01" step="0.01" placeholder="25.00" required aria-describedby="amountError" />
+            <div id="amountError" class="field-error" role="alert"></div>
+          </div>
+          <div class="field">
+            <label for="type">Type</label>
+            <select id="type" name="type">
+              <option value="purchase">Purchase (adds to balance)</option>
+              <option value="payment">Payment (reduces balance)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option>Food</option>
+              <option>Books</option>
+              <option>Transport</option>
+              <option>Entertainment</option>
+              <option>Subscriptions</option>
+              <option>Shopping</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button type="submit" class="btn">Save Transaction</button>
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Update Credit Limit</h2>
+        <p class="page-sub" style="margin-bottom:14px;">Most student cards start with a $500–$1,500 limit.</p>
+        <form id="limitForm" novalidate>
+          <div class="field">
+            <label for="creditLimit">Credit Limit ($)</label>
+            <input type="number" id="creditLimit" name="creditLimit" min="100" step="50" placeholder="1000" required aria-describedby="limitError" />
+            <div id="limitError" class="field-error" role="alert"></div>
+          </div>
+          <button type="submit" class="btn secondary">Update Limit</button>
+        </form>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:22px 0;" />
+        <h3>Reset Demo Data</h3>
+        <p class="page-sub" style="margin-bottom:10px;font-size:0.85rem;">Restores the sample transactions and history.</p>
+        <button id="resetBtn" type="button" class="btn ghost">Reset to Sample Data</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© Credit App</footer>
+  <script src="app.js"></script>
+</body>
+</html>

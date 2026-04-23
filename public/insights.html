@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personalized credit insights and a what-if simulator that shows how a payment would change your score." />
+  <title>Insights — Credit App</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='68' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E" />
+</head>
+<body data-page="insights">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="brand">Credit<span> App</span></div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="add.html">Add Data</a></li>
+        <li><a href="analytics.html">Analytics</a></li>
+        <li><a href="insights.html">Insights</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Insights & Simulation</h1>
+    <p class="page-sub">Personalized tips and a "what-if" tool to see how a payment changes your credit.</p>
+
+    <section class="card">
+      <h2>Your Insights</h2>
+      <div id="insightList" aria-live="polite"></div>
+    </section>
+
+    <section class="card" style="margin-top:18px;">
+      <h2>What-If Simulator</h2>
+      <p class="page-sub" style="margin-bottom:14px;">
+        Try paying a different amount toward your balance and see your projected score.
+      </p>
+
+      <div class="grid grid-2">
+        <div>
+          <form id="simForm" novalidate>
+            <div class="field">
+              <label for="payment">Payment Amount ($)</label>
+              <input type="number" id="payment" name="payment" min="0" step="1" value="50" required aria-describedby="simError" />
+              <div id="simError" class="field-error" role="alert"></div>
+            </div>
+            <button type="submit" class="btn">Run Simulation</button>
+          </form>
+        </div>
+        <div class="sim-box">
+          <h3>Current</h3>
+          <div class="sim-row"><span>Balance</span><span id="currentBalance">—</span></div>
+          <div class="sim-row"><span>Utilization</span><span id="currentUtil">—</span></div>
+          <div class="sim-row"><span>Score</span><span id="currentScore">—</span></div>
+        </div>
+      </div>
+
+      <div id="simResult" class="sim-result" style="display:none;" aria-live="polite">
+        <div class="sim-box">
+          <h3>Projected After Payment</h3>
+          <div class="sim-row"><span>Balance</span><span id="projBalance">—</span></div>
+          <div class="sim-row"><span>Utilization</span><span id="projUtil">—</span></div>
+          <div class="sim-row"><span>Score</span><span id="projScore">—</span></div>
+        </div>
+        <div class="sim-box">
+          <h3>Change</h3>
+          <div class="sim-row"><span>Score Δ</span><span id="deltaScore">—</span></div>
+          <div class="sim-row"><span>Utilization Δ</span><span id="deltaUtil">—</span></div>
+          <p class="page-sub" style="margin-top:10px;font-size:0.85rem;">
+            Tip: paying down your balance lowers utilization, one of the biggest factors in your credit score.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:18px;">
+      <h2>How Your Score Is Calculated</h2>
+      <ul style="padding-left:20px;color:var(--muted);line-height:1.8;">
+        <li><strong>Base score:</strong> 700</li>
+        <li><strong>Utilization above 30%:</strong> −2 points per 1% over (capped at −150)</li>
+        <li><strong>Utilization below 30%:</strong> small bonus (capped at +40)</li>
+        <li><strong>Each payment logged:</strong> +2 points (capped at +60)</li>
+        <li><strong>High purchase frequency:</strong> small penalty (capped at −40)</li>
+        <li>Final score is clamped between 300 and 850.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">© Credit App</footer>
+  <script src="app.js"></script>
+</body>
+</html>
